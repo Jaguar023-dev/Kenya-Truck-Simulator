@@ -14,6 +14,10 @@ Each downloaded texture currently includes a 1K JPG colour map and an OpenGL nor
 
 The files were obtained from the CC0 mirror [zuujis-cc0/polyhaven-textures-ground-and-terrain-4](https://github.com/zuujis-cc0/polyhaven-textures-ground-and-terrain-4), which identifies Poly Haven as the original source. The mirror's [README](https://github.com/zuujis-cc0/polyhaven-textures-ground-and-terrain-4/blob/main/README.md) states that these assets are CC0. Original creators: Amal Kumar (red laterite), Dario Barresi and Dimitrios Savva (rocky gravel), and Rob Tuytel (red dirt mud).
 
+## Kenya map data — source identified, not downloaded
+
+The [Geofabrik Kenya OpenStreetMap extract](https://download.geofabrik.de/africa/kenya/) is the intended source for road alignments, road classes, junctions, place names, water features and building footprints. The public PBF was listed at approximately 337 MB when researched and is updated frequently. It is not a finished 3D world and is not committed to Git because of its size and update cadence. See [data/maps/README.md](../data/maps/README.md). ODbL 1.0 applies; credit OpenStreetMap and review share-alike obligations for derived databases.
+
 ## Required asset groups — not yet downloaded
 
 ### Roads and civil engineering
