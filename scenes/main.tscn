@@ -1,12 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
-
-[node name="Main" type="Node3D"]
-script = ExtResource("1_main")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_main")
+[ext_resource type="Script" path="res://scripts/truck_controller.gd" id="2_truck"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -14,6 +9,21 @@ background_color = Color(0.48, 0.68, 0.86, 1)
 ambient_light_source = 3
 ambient_light_color = Color(0.75, 0.78, 0.82, 1)
 ambient_light_energy = 0.8
+
+[sub_resource type="BoxMesh" id="Road_mesh"]
+size = Vector3(12, 0.3, 120)
+
+[sub_resource type="BoxShape3D" id="Road_shape"]
+size = Vector3(12, 0.3, 120)
+
+[sub_resource type="BoxMesh" id="Truck_mesh"]
+size = Vector3(2.2, 1.2, 4.5)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-48, -28, 0)
@@ -28,12 +38,10 @@ mesh = SubResource("Road_mesh")
 [node name="RoadCollision" type="CollisionShape3D" parent="Road"]
 shape = SubResource("Road_shape")
 
-[sub_resource type="BoxMesh" id="Road_mesh"]
-size = Vector3(12, 0.3, 120)
-
-[sub_resource type="BoxShape3D" id="Road_shape"]
-size = Vector3(12, 0.3, 120)
-
 [node name="Truck" type="CharacterBody3D" parent="."]
 position = Vector3(0, 1.2, 8)
-script = ExtResource("1_main")
+script = ExtResource("2_truck")
+
+[node name="Chassis" type="MeshInstance3D" parent="Truck"]
+position = Vector3(0, 0.1, 0)
+mesh = SubResource("Truck_mesh")
